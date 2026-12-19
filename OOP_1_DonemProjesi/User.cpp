@@ -1,7 +1,4 @@
-// Dosya: User.cpp
 // Yazan: Sidar Özsoy
-// Tarih: 14.12.2026
-// Açıklama: User sınıfının ortak method'ları.
 #include "User.h"
 
 #include <stdexcept>
@@ -18,25 +15,23 @@ User::User(long long userID, const string& name, const string& username,
     }
 }
 
-// Kimliği döndürür; nesneyi değiştirmez.
+// Kimliği döndürür.
 long long User::getID() const
 {
     return userID;
 }
 
-// Kullanıcının adını soyadını döndürür.
 const string& User::getName() const
 {
     return name;
 }
 
-// Giriş için kullanılan kullanıcı adını döndürür.
 const string& User::getUsername() const
 {
     return username;
 }
 
-// Hem kullanıcı adı hem şifre birebir uyuşmalıdır. Şifre dışarı verilmez.
+// Girdi ile tutulan veriyi karşılaştırır.
 bool User::checkAccount(const string& user, const string& pass) const
 {
     return user == username && pass == password;

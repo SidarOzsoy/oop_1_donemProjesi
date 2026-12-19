@@ -1,18 +1,16 @@
-// Dosya: Menu.cpp
 // Yazan: Sidar Özsoy
-// Tarih: 14.12.2026
-// Açıklama: Menü döngüsü (Template Method) ve girdi okuma yardımcıları.
+
 #include "Menu.h"
 
-#include <exception>
+#include <exception>//hata yakalama için kulanıldı 
 #include <iostream>
-#include <limits>
+#include <limits>//33. satırda sonsuz döngü riski varmiş kontrol amaclı attıgımda ai ekletti.
 
 using namespace std;
 
 namespace {
 
-// Sayı okur. Harf ya da "12abc" gibi bozuk girdide akışı toparlayıp tekrar sorar.
+// düzügün input girildi mi kontrollu
 template <typename T>
 bool readNumber(const string& prompt, T& value)
 {
@@ -20,7 +18,7 @@ bool readNumber(const string& prompt, T& value)
         cout << prompt;
         T candidate{};
         if (cin >> candidate) {
-            // Sayıdan sonra satırda boşluk dışında bir şey kalmamalı.
+            // Sayıdan sonraki gerekesiz bişey varsa siler
             string rest;
             getline(cin, rest);
             if (rest.find_first_not_of(" \t\r") == string::npos) {
@@ -38,9 +36,9 @@ bool readNumber(const string& prompt, T& value)
     }
 }
 
-} // namespace
+} 
 
-// Menü başlangıçta çalışır durumdadır.
+// Menü uygulama açılır açılmaz çalişir
 Menu::Menu(Department& dept)
     : dept(dept), running(true)
 {
@@ -65,25 +63,23 @@ void Menu::run()
     }
 }
 
-// Tam sayı okur.
+
 bool Menu::readInt(const string& prompt, int& value)
 {
     return readNumber(prompt, value);
 }
 
-// Büyük tam sayı (12 haneli öğrenci no) okur.
+// 12 haneli stID okur
 bool Menu::readLong(const string& prompt, long long& value)
 {
     return readNumber(prompt, value);
 }
 
-// Ondalıklı sayı okur.
 bool Menu::readDouble(const string& prompt, double& value)
 {
     return readNumber(prompt, value);
 }
 
-// Boş olmayan bir satır okur.
 bool Menu::readLine(const string& prompt, string& value)
 {
     while (true) {

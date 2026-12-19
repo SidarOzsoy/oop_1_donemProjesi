@@ -1,6 +1,4 @@
-// Dosya: Menu.h
 // Yazan: Sidar Özsoy
-// Tarih: 14.12.2026
 // Açıklama: Menüler için soyut temel sınıf ve güvenli girdi okuma yardımcıları.
 #pragma once
 
@@ -10,23 +8,22 @@ using namespace std;
 
 class Department;
 
-// Design pattern: Template Method.
-// run() döngünün iskeletini belirler; show() ve handleChoice() adımlarını
-// türeyen sınıflar (StudentMenu, InstructorMenu) doldurur.
+
 class Menu {
 public:
     explicit Menu(Department& dept);
     virtual ~Menu() = default;
 
-    // Seçenekleri ekrana yazar.
+    // Seçenekleri ekrana yazdırma.
     virtual void show() = 0;
-    // Seçilen işlemi yürütür.
+    // Seçilen işlemi başlatır.
     virtual void handleChoice(int choice) = 0;
 
     // Template Method: running true olduğu sürece göster -> oku -> işle.
+    //yani Strategy patternin aksine  işlem sırası sabit bir yaklaşım
     void run();
 
-    // Sağlam girdi okuma. Girdi akışı biterse (EOF) false döner.
+    // girdi okuma. Girdi akışı biterse (EOF) false döner.
     static bool readInt(const string& prompt, int& value);
     static bool readLong(const string& prompt, long long& value);
     static bool readDouble(const string& prompt, double& value);
