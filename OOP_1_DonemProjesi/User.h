@@ -1,4 +1,5 @@
 // Yazan: Sidar Özsoy
+// //Tarih : 20.12.2026
 // Açıklama: Sisteme giriş yapan kullanıcılar için soyut (abstract) temel sınıf.
 #pragma once
 

@@ -1,4 +1,5 @@
 // Yazan: Sidar Özsoy
+// //Tarih : 20.12.2026
 // Açıklama: Menüler için soyut temel sınıf ve güvenli girdi okuma yardımcıları.
 #pragma once
 
