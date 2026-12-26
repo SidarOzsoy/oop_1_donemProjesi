@@ -5,8 +5,6 @@
 #include <iostream>
 #include <stdexcept>//hata bildirim kütüphansesi
 
-#include "StudentMenu.h"
-
 using namespace std;
 
 
@@ -37,9 +35,10 @@ string Student::getRoleName() const
     return "Öğrenci";
 }
 
-void Student::showMenu(Department& dept)
+void Student::showMenu(Department&)
 {
-    StudentMenu(this, dept).run();
+    // 4. aşamada StudentMenu bu noktada çalıştırılacak.
+    cout << "Öğrenci menüsü henüz hazır değil.\n";
 }
 
 

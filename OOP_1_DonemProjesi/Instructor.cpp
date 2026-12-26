@@ -4,8 +4,6 @@
 
 #include <iostream>
 
-#include "InstructorMenu.h"
-
 using namespace std;
 
 
@@ -32,9 +30,10 @@ string Instructor::getRoleName() const
     return "Öğretim Elemanı";
 }
 
-void Instructor::showMenu(Department& dept)
+void Instructor::showMenu(Department&)
 {
-    InstructorMenu(this, dept).run();
+    // 4. aşamada InstructorMenu bu noktada çalıştırılacak.
+    cout << "Öğretim elemanı menüsü henüz hazır değil.\n";
 }
 
 void Instructor::printProperties() const
