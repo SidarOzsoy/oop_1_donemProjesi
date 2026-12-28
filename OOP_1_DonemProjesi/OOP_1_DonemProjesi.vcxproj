@@ -143,6 +143,9 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="Course.cpp" />
+    <ClCompile Include="Department.cpp" />
+    <ClCompile Include="InstructorMenu.cpp" />
     <ClCompile Include="Assessment.cpp" />
     <ClCompile Include="GradingPolicy.cpp" />
     <ClCompile Include="Enrollment.cpp" />
@@ -159,6 +162,9 @@
     <ClCompile Include="User.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Course.h" />
+    <ClInclude Include="Department.h" />
+    <ClInclude Include="InstructorMenu.h" />
     <ClInclude Include="Assessment.h" />
     <ClInclude Include="CourseStatus.h" />
     <ClInclude Include="GradingPolicy.h" />
