@@ -1,6 +1,7 @@
 // Yazan: Sidar Özsoy
 // Tarih: 24.12.2026
 #include "Instructor.h"
+#include "InstructorMenu.h"
 
 #include <iostream>
 
@@ -30,10 +31,9 @@ string Instructor::getRoleName() const
     return "Öğretim Elemanı";
 }
 
-void Instructor::showMenu(Department&)
+void Instructor::showMenu(Department& dept)
 {
-    // 4. aşamada InstructorMenu bu noktada çalıştırılacak.
-    cout << "Öğretim elemanı menüsü henüz hazır değil.\n";
+    InstructorMenu(this, dept).run();
 }
 
 void Instructor::printProperties() const
@@ -41,3 +41,4 @@ void Instructor::printProperties() const
     cout << "Sicil No: " << getID() << " | " << title << ' ' << getName()
         << " | Kullanıcı adı: " << getUsername() << '\n';
 }
+

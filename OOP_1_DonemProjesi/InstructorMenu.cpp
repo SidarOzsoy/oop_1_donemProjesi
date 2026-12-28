@@ -1,5 +1,5 @@
 // Dosya: InstructorMenu.cpp
-// Yazan: Metehan DoÄŸan
+// Yazan: Metehan Doğan
 // Tarih: 14.12.2026
 // Öğretim elemanı menüsünün işlemleri.
 #include "InstructorMenu.h"
@@ -21,7 +21,7 @@
 
 using namespace std;
 
-// Menu'nün dept ve running alanlarÄ± temel sÄ±nÄ±fta kurulur.
+// Menu'nün dept ve running alanları temel sınıfta kurulur.
 InstructorMenu::InstructorMenu(Instructor* instructor, Department& dept)
     : Menu(dept), instructor(instructor)
 {
@@ -30,14 +30,14 @@ InstructorMenu::InstructorMenu(Instructor* instructor, Department& dept)
 // Seçenekleri yazar.
 void InstructorMenu::show()
 {
-    cout << "\nÃ–ÄŸretim ElemanÄ± MenÃ¼sÃ¼\n"
-              << "1. Derslerimi gÃ¶ster\n"
-              << "2. DeÄŸerlendirme ekle\n"
-              << "3. NotlandÄ±rma politikasÄ±nÄ± deÄŸiÅŸtir\n"
-              << "4. Not giriÅŸini baÅŸlat\n"
+    cout << "\nÖğretim Elemanı Menüsü\n"
+              << "1. Derslerimi göster\n"
+              << "2. Değerlendirme ekle\n"
+              << "3. Notlandırma politikasını değiştir\n"
+              << "4. Not girişini başlat\n"
               << "5. Not gir\n"
-              << "6. NotlarÄ± kesinleÅŸtir\n"
-              << "7. Not listesini gÃ¶ster\n"
+              << "6. Notları kesinleştir\n"
+              << "7. Not listesini göster\n"
               << "8. Oturumu kapat\n";
 }
 
@@ -70,7 +70,7 @@ void InstructorMenu::handleChoice(int choice)
         running = false;
         break;
     default:
-        cout << "GeÃ§ersiz seÃ§im.\n";
+        cout << "Geçersiz seçim.\n";
     }
 }
 
@@ -79,12 +79,12 @@ void InstructorMenu::handleChoice(int choice)
 Course* InstructorMenu::askOwnCourse()
 {
     int courseID = 0;
-    if (!readInt("Ders kimliÄŸi: ", courseID)) {
+    if (!readInt("Ders kimliği: ", courseID)) {
         return nullptr;
     }
     Course* course = dept.findCourse(courseID);
     if (course->getInstructor() != instructor) {
-        throw logic_error("Bu ders size ait deÄŸil.");
+        throw logic_error("Bu ders size ait değil.");
     }
     return course;
 }
@@ -112,19 +112,19 @@ void InstructorMenu::addAssessment()
         return;
     }
     int type = 0;
-    if (!readInt("TÃ¼r (1: Exam, 2: Homework, 3: Project): ", type)) {
+    if (!readInt("Tür (1: Exam, 2: Homework, 3: Project): ", type)) {
         return;
     }
     if (type < 1 || type > 3) {
-        throw invalid_argument("GeÃ§ersiz deÄŸerlendirme tÃ¼rÃ¼.");
+        throw invalid_argument("Geçersiz değerlendirme türü.");
     }
     string name;
     double weight = 0;
     double extra = 0;
-    const char* extraPrompt = type == 1 ? "GeÃ§me alt sÄ±nÄ±rÄ± (yoksa 0): "
-                            : type == 2 ? "En yÃ¼ksek not: "
-                                        : "Ek puan sÄ±nÄ±rÄ±: ";
-    if (!readLine("Ad: ", name) || !readDouble("AÄŸÄ±rlÄ±k (%): ", weight)
+    const char* extraPrompt = type == 1 ? "Geçme alt sınırı (yoksa 0): "
+                            : type == 2 ? "En yüksek not: "
+                                        : "Ek puan sınırı: ";
+    if (!readLine("Ad: ", name) || !readDouble("Ağırlık (%): ", weight)
         || !readDouble(extraPrompt, extra)) {
         return;
     }
@@ -138,7 +138,7 @@ void InstructorMenu::addAssessment()
         assessment = new Project(name, weight, extra);
     }
     course->addAssessment(assessment);
-    cout << "DeÄŸerlendirme eklendi. Toplam aÄŸÄ±rlÄ±k: %" << fixed
+    cout << "Değerlendirme eklendi. Toplam ağırlık: %" << fixed
               << setprecision(2) << course->getTotalWeight() << '\n';
 }
 
@@ -150,7 +150,7 @@ void InstructorMenu::changePolicy()
         return;
     }
     int type = 0;
-    if (!readInt("Politika (1: Harf, 2: GeÃ§ti/KaldÄ±): ", type)) {
+    if (!readInt("Politika (1: Harf, 2: Geçti/Kaldı): ", type)) {
         return;
     }
     if (type == 1) {
@@ -158,9 +158,9 @@ void InstructorMenu::changePolicy()
     } else if (type == 2) {
         course->setPolicy(new PassFailGrading());
     } else {
-        throw invalid_argument("GeÃ§ersiz politika seÃ§imi.");
+        throw invalid_argument("Geçersiz politika seçimi.");
     }
-    cout << "Politika gÃ¼ncellendi: " << course->getPolicy()->getName() << '\n';
+    cout << "Politika güncellendi: " << course->getPolicy()->getName() << '\n';
 }
 
 // Open -> Grading.
@@ -171,7 +171,7 @@ void InstructorMenu::startGrading()
         return;
     }
     course->startGrading();
-    cout << course->getName() << " iÃ§in not giriÅŸi baÅŸladÄ±.\n";
+    cout << course->getName() << " için not girişi başladı.\n";
 }
 
 // Öğrenci no, değerlendirme sırası (1'den başlar) ve notu sorar.
@@ -185,13 +185,13 @@ void InstructorMenu::enterScore()
     long long studentID = 0;
     int order = 0;
     double score = 0;
-    if (!readLong("Ã–ÄŸrenci no (12 hane): ", studentID) || !readInt("DeÄŸerlendirme sÄ±rasÄ±: ", order)
+    if (!readLong("Öğrenci no (12 hane): ", studentID) || !readInt("Değerlendirme sırası: ", order)
         || !readDouble("Not: ", score)) {
         return;
     }
     // Aralık dışı sıra burada elenir; böylece order - 1 taşmaz.
     if (order < 1 || order > static_cast<int>(course->getAssessments().size())) {
-        throw out_of_range("GeÃ§ersiz deÄŸerlendirme sÄ±rasÄ±.");
+        throw out_of_range("Geçersiz değerlendirme sırası.");
     }
     course->enterScore(studentID, order - 1, score);
     cout << "Not kaydedildi: " << fixed << setprecision(2) << score << '\n';
@@ -205,7 +205,7 @@ void InstructorMenu::finalizeGrades()
         return;
     }
     course->finalizeGrades();
-    cout << "Notlar kesinleÅŸtirildi.\n";
+    cout << "Notlar kesinleştirildi.\n";
     course->printGradeList();
 }
 

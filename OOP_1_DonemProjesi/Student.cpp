@@ -1,6 +1,7 @@
 // Yazan: Sidar Özsoy
 // Tarih: 24.12.2026
 #include "Student.h"
+#include "StudentMenu.h"
 
 #include <iostream>
 #include <stdexcept>//hata bildirim kütüphansesi
@@ -35,10 +36,9 @@ string Student::getRoleName() const
     return "Öğrenci";
 }
 
-void Student::showMenu(Department&)
+void Student::showMenu(Department& dept)
 {
-    // 4. aşamada StudentMenu bu noktada çalıştırılacak.
-    cout << "Öğrenci menüsü henüz hazır değil.\n";
+    StudentMenu(this, dept).run();
 }
 
 
@@ -48,3 +48,4 @@ void Student::printProperties() const
         << " | Kullanıcı adı: " << getUsername()
         << " | En fazla kredi: " << maxCredits << '\n';
 }
+
